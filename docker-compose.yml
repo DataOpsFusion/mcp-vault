@@ -1,0 +1,15 @@
+services:
+  vault-mcp:
+    build: .
+    image: vault-mcp:latest
+    container_name: vault-mcp
+    restart: unless-stopped
+    ports:
+      - "8893:8893"
+    environment:
+      PORT: "8893"
+      VAULT_ADDR: "http://192.168.0.40:8200"
+      VAULT_KV_MOUNT: "secret"
+      # Set VAULT_TOKEN directly or mount a token file and set VAULT_TOKEN_FILE.
+      # VAULT_TOKEN: ""
+      # VAULT_TOKEN_FILE: /run/secrets/vault-token
